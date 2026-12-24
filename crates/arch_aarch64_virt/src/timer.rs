@@ -62,7 +62,7 @@ fn program_timer(freq: u64) {
             "msr cntp_ctl_el0, x0",
             tval = in(reg) tval,
             out("x0") _,
-            options(nostack, nomem)
+            options(nostack)
         );
     }
 }
@@ -88,7 +88,7 @@ pub fn init() {
 
     // Unmask IRQs (clear DAIF.I)
     unsafe {
-        core::arch::asm!("msr daifclr, #2", options(nostack, nomem));
+        core::arch::asm!("msr daifclr, #2", options(nostack));
     }
 }
 
